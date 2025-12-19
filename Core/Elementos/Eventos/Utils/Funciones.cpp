@@ -3,6 +3,8 @@
 #include<iostream>
 #include "../Eventos.h"
 #include "../../Datos/Recursos.h"
+#include <cstdlib>
+
 
 
 
@@ -36,7 +38,9 @@ void menu() {
             cargarPartida();
             break;
         case 3:
+            setColorConsole(14);
             std::cout << "Saliendo del juego. Hasta luego!\n";
+            setColorConsole(7);
             exit(0);
             break;
         default:
@@ -44,5 +48,21 @@ void menu() {
             menu();
             break;
 	}
+    system("cls");
+
+    if (opcion == 1) {
+        setColorConsole(14);
+		std::cout << "Bienvenido a la nueva partida!\n";
+        setColorConsole(7);
+    }
+    else {
+        setColorConsole(14);
+		std::cout << "Partida cargada correctamente.\n";
+        setColorConsole(7);
+    }
+
+    
+
+
 
 }

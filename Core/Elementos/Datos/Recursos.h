@@ -14,6 +14,7 @@ struct recurso {
 std::string random_name();
 std::string random_rol();
 void tiempo(); 
+void mostrar_recursos();
 
 void guardar_recursos();
 void cargar_recursos();

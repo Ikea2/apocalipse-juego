@@ -3,6 +3,9 @@
 #include <time.h>
 #include "Personas.h"
 #include <fstream>
+#include "../Eventos/Utils/Funciones.h"
+
+
    
 int dia = 1;
 
@@ -78,6 +81,18 @@ void tiempo() {
         recursos.comida -= 1;
 		recursos.agua -= 1; 
     }
+}
+
+void mostrar_recursos() {
+    setColorConsole(14);
+    std::cout << "\nRecursos actuales:\n";
+    std::cout << "Comida: " << recursos.comida << "\n";
+    std::cout << "Agua: " << recursos.agua << "\n";
+    std::cout << "Medicina: " << recursos.medicina << "\n";
+    std::cout << "Armas: " << recursos.armas << "\n";
+    std::cout << "Uso diario de comida por persona: " << recursos.uso_comida << "\n";
+    std::cout << "Uso diario de agua por persona: " << recursos.uso_agua << "\n";
+    std::cout << "Día actual: " << dia << "\n";
 }
 
 void guardar_recursos() {

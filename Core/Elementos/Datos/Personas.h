@@ -5,6 +5,8 @@
 
 
 
+
+
 struct persona {
 	int ID_unico;
 	std::string nombre;
@@ -18,6 +20,7 @@ struct persona {
 
 extern int id_counter;
 extern persona personas[99];
+
 
 void personas_iniciales();
 void encontrar_persona(persona);
