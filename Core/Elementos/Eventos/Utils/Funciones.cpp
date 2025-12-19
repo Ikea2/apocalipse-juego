@@ -8,13 +8,15 @@
 
 
 
+
 void setColorConsole(int color) {
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
 
 void menu() {
+    int salir = false;
     setColorConsole(2); 
-    std::cout << "\nMenu\n\n";
+    std::cout << "\nApocalipse\n\n";
 	setColorConsole(9);
 	std::cout << "1. ";
     setColorConsole(7);
@@ -61,8 +63,73 @@ void menu() {
         setColorConsole(7);
     }
 
+	mostrar_recursos();
+    system("pause");
+    system("cls");
+    
+    do {
+        menu_recurrente();
+    } while (salir == false);
+
     
 
 
 
+}
+
+void menu_recurrente() {
+    system("cls");
+    setColorConsole(2); 
+    std::cout << "\nMenu Principal\n\n";
+    setColorConsole(9);
+    std::cout << "1. ";
+    setColorConsole(7);
+    std::cout << "Ver recursos\n";
+    setColorConsole(9); 
+    std::cout << "2. ";
+    setColorConsole(7);
+    std::cout << "Avanzar un dia\n";
+    setColorConsole(9); 
+    std::cout << "3. ";
+    setColorConsole(7);
+    std::cout << "Guardar partida\n";
+    setColorConsole(9); 
+    std::cout << "4. ";
+    setColorConsole(7);
+    std::cout << "Salir\n";
+    int opcion;
+    std::cin >> opcion;
+    switch (opcion) {
+        case 1:
+            mostrar_recursos();
+            system("pause");
+            break;
+        case 2:
+            tiempo();
+            system("cls");
+            setColorConsole(9);
+            std::cout << "Has avanzado un día.\n";
+            setColorConsole(7);
+            system("pause");
+            system("cls");
+            evento_aleatorio();
+            break;
+        case 3:
+            system("cls");
+            setColorConsole(9);
+            guardarPartida();
+            std::cout << "Partida guardada correctamente.\n";
+            setColorConsole(7);
+            system("pause");
+            break;
+        case 4:
+            setColorConsole(14);
+            std::cout << "Saliendo del juego. Hasta luego!\n";
+            setColorConsole(7);
+            exit(0);
+            break;
+        default:
+            std::cout << "Opción no válida. Inténtalo de nuevo.\n";
+            break;
+    }
 }

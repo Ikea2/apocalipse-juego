@@ -17,6 +17,7 @@ Ciudadado
 
 
 int id_counter = 2;
+int total_personas = 2;
 
 persona personas[99];
 

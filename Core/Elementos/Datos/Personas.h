@@ -20,7 +20,7 @@ struct persona {
 
 extern int id_counter;
 extern persona personas[99];
-
+extern int total_personas;
 
 void personas_iniciales();
 void encontrar_persona(persona);

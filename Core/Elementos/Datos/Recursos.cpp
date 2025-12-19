@@ -84,15 +84,29 @@ void tiempo() {
 }
 
 void mostrar_recursos() {
-    setColorConsole(14);
-    std::cout << "\nRecursos actuales:\n";
-    std::cout << "Comida: " << recursos.comida << "\n";
-    std::cout << "Agua: " << recursos.agua << "\n";
-    std::cout << "Medicina: " << recursos.medicina << "\n";
-    std::cout << "Armas: " << recursos.armas << "\n";
-    std::cout << "Uso diario de comida por persona: " << recursos.uso_comida << "\n";
-    std::cout << "Uso diario de agua por persona: " << recursos.uso_agua << "\n";
-    std::cout << "Día actual: " << dia << "\n";
+    system("cls");
+    setColorConsole(1);
+    std::cout << "\nRecursos actuales:\n\n";
+	setColorConsole(2);
+    std::cout << "Comida: ";
+    setColorConsole(7);
+    std::cout << recursos.comida << "\n";
+	setColorConsole(2);
+    std::cout << "Agua: ";
+    setColorConsole(7);
+	std::cout << recursos.agua << "\n";
+    setColorConsole(2);
+    std::cout << "Medicina: ";
+	setColorConsole(7);
+    std::cout << recursos.medicina << "\n";
+    setColorConsole(2);
+    std::cout << "Armas: ";
+    setColorConsole(7);
+	std::cout << recursos.armas << "\n";
+    setColorConsole(2);
+	std::cout << "personas: ";
+	setColorConsole(7);
+    std::cout << total_personas << "\n\n";
 }
 
 void guardar_recursos() {
