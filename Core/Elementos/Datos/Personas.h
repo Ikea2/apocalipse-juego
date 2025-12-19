@@ -1,0 +1,25 @@
+#pragma once
+#include "../Eventos/Utils/Funciones.h"
+
+#include <string>
+
+
+
+struct persona {
+	int ID_unico;
+	std::string nombre;
+	int edad;
+	std::string rol;
+	int vida;
+	int energia;
+	int fuerza;
+	int estado;
+};
+
+extern int id_counter;
+extern persona personas[99];
+
+void personas_iniciales();
+void encontrar_persona(persona);
+void guardar_personas();
+void cargar_personas();

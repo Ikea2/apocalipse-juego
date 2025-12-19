@@ -1,0 +1,129 @@
+#include "Recursos.h"
+#include <stdlib.h>
+#include <time.h>
+#include "Personas.h"
+#include <fstream>
+   
+int dia = 1;
+
+recurso recursos = { 500, 300, 50, 200, 2, 2 };
+
+
+std::string random_name() {
+	srand(time(NULL));
+	std::string nombre;
+	int numero = rand() % 30;
+
+    switch (numero) {
+    case 1: nombre = "Axel"; break;
+    case 2: nombre = "Blaze"; break;
+    case 3: nombre = "Cyra"; break;
+    case 4: nombre = "Dax"; break;
+    case 5: nombre = "Elara"; break;
+    case 6: nombre = "Finn"; break;
+    case 7: nombre = "Galen"; break;
+    case 8: nombre = "Hera"; break;
+    case 9: nombre = "Icarus"; break;
+    case 10: nombre = "Juno"; break;
+    case 11: nombre = "Kael"; break;
+    case 12: nombre = "Lyra"; break;
+    case 13: nombre = "Milo"; break;
+    case 14: nombre = "Nova"; break;
+    case 15: nombre = "Orin"; break;
+    case 16: nombre = "Pax"; break;
+    case 17: nombre = "Quinn"; break;
+    case 18: nombre = "Rhea"; break;
+    case 19: nombre = "Soren"; break;
+    case 20: nombre = "Talia"; break;
+    case 21: nombre = "Ulric"; break;
+    case 22: nombre = "Vera"; break;
+    case 23: nombre = "Wyatt"; break;
+    case 24: nombre = "Xena"; break;
+    case 25: nombre = "Yara"; break;
+    case 26: nombre = "Zane"; break;
+    case 27: nombre = "Aris"; break;
+    case 28: nombre = "Bryn"; break;
+    case 29: nombre = "Cato"; break;
+    case 30: nombre = "Dione"; break;
+    default: nombre = "Unknown"; break;
+    }
+
+    return nombre;
+}
+
+std::string random_rol() {
+    srand(time(NULL));
+	std::string rol;
+	int nuemro = rand() % 3;
+    switch (nuemro) {
+    case 1: rol = "Ciudadano"; break;
+    case 2: rol = "Medico"; break;
+    case 3: rol = "Guerrero"; break;
+    }
+
+	return rol;
+
+}
+
+void tiempo() {
+	dia++;
+    for (int i = 0; i < id_counter; i++) {
+        personas[i].edad += 1;
+        personas[i].energia += 10;
+		personas[i].vida += 5; 
+
+    }
+
+    for (int j = 0; j < id_counter; j++) {
+        recursos.comida -= 1;
+		recursos.agua -= 1; 
+    }
+}
+
+void guardar_recursos() {
+    std::ofstream file("save_recursos.txt");
+    if (!file.is_open()) return;
+    file << recursos.comida << std::endl;
+    file << recursos.agua << std::endl;
+    file << recursos.medicina << std::endl;
+    file << recursos.armas << std::endl;
+    file << recursos.uso_comida << std::endl;
+    file << recursos.uso_agua << std::endl;
+    file.close();
+}  
+
+void cargar_recursos() {
+    std::ifstream file("save_recursos.txt");
+    if (!file.is_open()) return;
+    file >> recursos.comida;
+    file >> recursos.agua;
+    file >> recursos.medicina;
+    file >> recursos.armas;
+    file >> recursos.uso_comida;
+    file >> recursos.uso_agua;
+    file.close();
+}
+
+void guardar_estado() {
+	std::ofstream file("save_estado.txt");
+	file << dia;
+	file.close();
+}
+
+void cargar_estado() {
+    std::ifstream file("save_estado.txt");
+    file >> dia;
+    file.close();
+}
+
+void guardarPartida() {
+    guardar_personas();
+    guardar_recursos();
+    guardar_estado();
+}
+
+void cargarPartida() {
+    cargar_personas();
+    cargar_recursos();
+    cargar_estado();
+}

@@ -1,0 +1,110 @@
+#include "Personas.h"
+#include "../Eventos/Utils/Funciones.h"
+#include "Recursos.h"
+#include <fstream>
+#include <fstream>
+
+
+
+/*
+Roles: 
+Lider
+Medico
+Guerrero
+Ciudadado
+*/
+
+
+
+int id_counter = 2;
+
+persona personas[99];
+
+persona Lluanllo, Torrico;
+
+
+void personas_iniciales() { //personas iniciales fijas
+	Lluanllo.edad = 20;
+	Lluanllo.energia = 100;
+	Lluanllo.estado = 3;
+	Lluanllo.ID_unico = 0;
+	Lluanllo.nombre = "Juanjo";
+	Lluanllo.rol = "Lider";
+	Lluanllo.vida = 100;
+	Lluanllo.fuerza = 85;
+
+	Torrico.edad = 14;
+	Torrico.energia = 100;
+	Torrico.estado = 3;
+	Torrico.ID_unico = 1;
+	Torrico.nombre = "Torrico";
+	Torrico.rol = "Medico";
+	Torrico.vida = 100;
+	Torrico.fuerza = 50;
+
+	personas[0] = Lluanllo;
+
+	personas[1] = Torrico;
+}
+
+void encontrar_persona(persona newPerson) {  //evento aleatorio de encontarse una persona aleatoria
+	newPerson.nombre = random_name();
+	newPerson.edad = rand() % (80 - 8 + 1) + 8;
+	newPerson.energia = rand() % (100 - 40 + 1) + 40;
+	newPerson.estado = rand() % (3 - 1 + 1) + 1;
+	newPerson.fuerza = rand() % (100 - 30 + 1) + 30;
+	newPerson.ID_unico = id_counter;
+	newPerson.rol = random_rol();
+	newPerson.vida = rand() % (100 - 50 + 1) + 50;
+	id_counter++;
+}
+
+void guardar_personas() { //guardar personas en un archivo de texto
+	std::ofstream file("save_personas.txt");
+	if (!file.is_open()) return;
+
+	file << id_counter << std::endl;
+
+	for(int i = 0; i < id_counter; i++) {
+		file << personas[i].ID_unico << std::endl;
+		file << personas[i].nombre << std::endl;
+		file << personas[i].edad << std::endl;
+		file << personas[i].rol << std::endl;
+		file << personas[i].vida << std::endl;
+		file << personas[i].energia << std::endl;
+		file << personas[i].fuerza << std::endl;
+		file << personas[i].estado << std::endl;
+	}
+
+	file.close();
+
+}
+
+void cargar_personas() {
+	std::ifstream file("save_personas.txt");
+
+	if (!file.is_open()) return;
+
+	file >> id_counter;
+	file.ignore();
+
+	for(int i=0;i<id_counter;i++){
+		file >> personas[i].ID_unico;
+		file.ignore();
+		file >> personas[i].nombre;
+		file.ignore();
+		file >> personas[i].edad;
+		file.ignore();
+		file >> personas[i].rol;
+		file.ignore();
+		file >> personas[i].vida;
+		file.ignore();
+		file >> personas[i].energia;
+		file.ignore();
+		file >> personas[i].fuerza;
+		file.ignore();
+		file >> personas[i].estado;
+	}
+
+	file.close();
+}
