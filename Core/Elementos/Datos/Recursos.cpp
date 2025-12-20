@@ -3,6 +3,11 @@
 #include <time.h>
 #include "Personas.h"
 #include <fstream>
+#include "../Eventos/Utils/Funciones.h"
+#include "../Eventos/Eventos.h"
+#include "Misiones.h"
+
+
    
 int dia = 1;
 
@@ -10,7 +15,7 @@ recurso recursos = { 500, 300, 50, 200, 2, 2 };
 
 
 std::string random_name() {
-	srand(time(NULL));
+	
 	std::string nombre;
 	int numero = rand() % 30;
 
@@ -52,7 +57,7 @@ std::string random_name() {
 }
 
 std::string random_rol() {
-    srand(time(NULL));
+    
 	std::string rol;
 	int nuemro = rand() % 3;
     switch (nuemro) {
@@ -71,6 +76,21 @@ void tiempo() {
         personas[i].edad += 1;
         personas[i].energia += 10;
 		personas[i].vida += 5; 
+        if (personas[i].edad >= 80) {
+            std::cout << "\nLa persona ";
+            setColorConsole(4);
+            std::cout << personas[i].nombre;
+            setColorConsole(7);
+            std::cout << " ha muerto a causa de su avanzada edad.";
+        }
+		if (total_personas <= 0) {
+            system("cls");
+            setColorConsole(4);
+            std::cout << "Todas las personas han muerto. Fin del juego.\n";
+            setColorConsole(7);
+            system("pause");
+            exit(0);
+        }
 
     }
 
@@ -78,6 +98,64 @@ void tiempo() {
         recursos.comida -= 1;
 		recursos.agua -= 1; 
     }
+    if (recursos.agua <= 0) {
+        system("cls");
+        setColorConsole(14);
+        std::cout << "se ha acabado el agua, esto podria causar enfermedades";
+        setColorConsole(7);
+        system("pause");
+        evento_enfermedad();
+    }
+    if (recursos.comida <= 0) {
+        system("cls");
+        setColorConsole(14);
+        std::cout << "se ha acabado la comida, esto podria causar enfermedades";
+        setColorConsole(7);
+        system("pause");
+        evento_enfermedad();
+    }
+    
+    revCumplir_misiones();
+
+}
+
+void mostrar_recursos() {
+    system("cls");
+    setColorConsole(1);
+    std::cout << "\nRecursos actuales:\n\n";
+	setColorConsole(2);
+    std::cout << "Comida: ";
+    setColorConsole(7);
+    std::cout << recursos.comida << "\n";
+	setColorConsole(2);
+    std::cout << "Agua: ";
+    setColorConsole(7);
+	std::cout << recursos.agua << "\n";
+    setColorConsole(2);
+    std::cout << "Medicina: ";
+	setColorConsole(7);
+    std::cout << recursos.medicina << "\n";
+    setColorConsole(2);
+    std::cout << "Armas: ";
+    setColorConsole(7);
+	std::cout << recursos.armas << "\n";
+    setColorConsole(2);
+	std::cout << "personas: ";
+	setColorConsole(7);
+    std::cout << total_personas << "\n";
+	setColorConsole(2);
+	std::cout << "Ano actual: ";
+	setColorConsole(7);
+	std::cout << dia << "\n";
+	setColorConsole(2);
+    std::cout << "Uso diario de comida por persona: ";
+    setColorConsole(7);
+    std::cout << recursos.uso_comida << "\n";
+    setColorConsole(2);
+    std::cout << "Uso diario de agua por persona: ";
+    setColorConsole(7);
+	std::cout << recursos.uso_agua << "\n\n";
+
 }
 
 void guardar_recursos() {
@@ -120,10 +198,96 @@ void guardarPartida() {
     guardar_personas();
     guardar_recursos();
     guardar_estado();
+	guardar_misiones();
+    
 }
 
 void cargarPartida() {
     cargar_personas();
     cargar_recursos();
     cargar_estado();
+	cargar_misiones();
+}
+
+void fabricar_armas() {
+	system("cls");
+    std::cout << "armas actuales: ";
+	setColorConsole(5);
+	std::cout << recursos.armas << "\n";
+    setColorConsole(7);
+    int cantidad;
+    std::cout << "Ingrese la cantidad de armas a fabricar (cada 5 unidades consume 10 de comida y 5 de agua): ";
+    std::cin >> cantidad;
+    if (std::cin.fail() || cantidad <= 0) {
+        std::cin.clear(); // Clear the error flag
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Discard invalid input
+        std::cout << "Cantidad invalida. Operacion cancelada.\n";
+        system("pause");
+        return;
+    }
+    int comida_necesaria = (cantidad / 5) * 10;
+    int agua_necesaria = (cantidad / 5) * 5;
+    if (recursos.comida >= comida_necesaria && recursos.agua >= agua_necesaria) {
+        recursos.comida -= comida_necesaria;
+        recursos.agua -= agua_necesaria;
+        recursos.armas += cantidad;
+        std::cout << "Has fabricado " ;
+        setColorConsole(5);
+        std::cout << cantidad ;
+        setColorConsole(7);
+        std::cout << " municiones.\n";
+        std::cout << "Comida restante: ";
+        setColorConsole(9);
+        std::cout << recursos.comida << "\n";
+        setColorConsole(7);
+        std::cout << "Agua restante: ";
+        setColorConsole(9);
+        std::cout << recursos.agua << "\n";
+        setColorConsole(7);
+        std::cout << "Armas actuales: ";
+        setColorConsole(5);
+        std::cout << recursos.armas << "\n";
+        setColorConsole(7);
+    }
+    else {
+        std::cout << "No hay suficientes recursos para fabricar esa cantidad de municiones.\n";
+	}
+	
+}
+
+void buscar_comida() {
+	system("cls");
+	setColorConsole(14);
+	std::cout << "Elige a la persona que enviaras a buscar comida\n\n";
+	setColorConsole(7);
+	mostrar_personas();
+	std::cout << "\nIngrese el ID de la persona que desea enviar: ";
+	int id_seleccionada;
+	std::cin >> id_seleccionada;
+    if (std::cin.fail() || id_seleccionada < 0 || id_seleccionada >= id_counter) {
+        std::cin.clear(); // Clear the error flag
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Discard invalid input
+        std::cout << "ID invalido. Operacion cancelada.\n";
+        system("pause");
+        return;
+	}
+	personas[id_seleccionada].viaje = 1; // marcar como en mision
+	setColorConsole(5);
+	std::cout << personas[id_seleccionada].nombre;
+	setColorConsole(7);
+	std::cout << " ha salido a buscar comida...\n";
+	system("pause");
+    int exito = rand() % 2;
+    if (exito == 1) {
+        int comida_encontrada = rand() % 50 + 10;
+        recursos.comida += comida_encontrada;
+        std::cout << "Has encontrado " ;
+        setColorConsole(10);
+        std::cout << comida_encontrada ;
+        setColorConsole(7);
+        std::cout << " de comida.\n";
+    }
+    else {
+        std::cout << "No has encontrado nada de comida.\n";
+	}
 }
