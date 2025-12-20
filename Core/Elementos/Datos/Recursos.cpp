@@ -5,6 +5,7 @@
 #include <fstream>
 #include "../Eventos/Utils/Funciones.h"
 #include "../Eventos/Eventos.h"
+#include "Misiones.h"
 
 
    
@@ -75,6 +76,13 @@ void tiempo() {
         personas[i].edad += 1;
         personas[i].energia += 10;
 		personas[i].vida += 5; 
+        if (personas[i].edad >= 80) {
+            std::cout << "\nLa persona ";
+            setColorConsole(4);
+            std::cout << personas[i].nombre;
+            setColorConsole(7);
+            std::cout << " ha muerto a causa de su avanzada edad.";
+        }
 
     }
 
@@ -99,7 +107,7 @@ void tiempo() {
         evento_enfermedad();
     }
     
-
+    revCumplir_misiones();
 
 }
 
@@ -182,10 +190,13 @@ void guardarPartida() {
     guardar_personas();
     guardar_recursos();
     guardar_estado();
+	guardar_misiones();
+    
 }
 
 void cargarPartida() {
     cargar_personas();
     cargar_recursos();
     cargar_estado();
+	cargar_misiones();
 }

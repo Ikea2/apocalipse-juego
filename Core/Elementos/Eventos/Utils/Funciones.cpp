@@ -5,6 +5,8 @@
 #include "../../Datos/Recursos.h"
 #include <cstdlib>
 #include "../../Datos/Personas.h"
+#include <limits>
+#include "../../Datos/Misiones.h"
 
 
 
@@ -36,6 +38,7 @@ void menu() {
         case 1:
             std::cout << "Nueva partida iniciada.\n";
             personas_iniciales();
+			misiones_iniciales();
             break;
         case 2:
             std::cout << "Cargando partida...\n";
@@ -90,7 +93,7 @@ void menu_recurrente() {
     setColorConsole(9); 
     std::cout << "2. ";
     setColorConsole(7);
-    std::cout << "Avanzar un dia\n";
+    std::cout << "Avanzar un ano\n";
     setColorConsole(9); 
     std::cout << "3. ";
     setColorConsole(7);
@@ -114,7 +117,7 @@ void menu_recurrente() {
             tiempo();
             system("cls");
             setColorConsole(9);
-            std::cout << "Has avanzado un día.\n";
+            std::cout << "Has avanzado un ano.\n";
             setColorConsole(7);
             system("pause");
             system("cls");
@@ -144,6 +147,87 @@ void menu_recurrente() {
     }
 }
 
+void menu_personajes() {
+    system("cls");
+    setColorConsole(2);
+    std::cout << "Menu de Personajes\n\n";
+    setColorConsole(9);
+    std::cout << "1. ";
+    setColorConsole(7);
+    std::cout << "Mostrar todas las personas\n";
+    setColorConsole(9);
+    std::cout << "2. ";
+    setColorConsole(7);
+    std::cout << "Volver atras\n";
+    int opcion;
+    std::cin >> opcion;
+    switch (opcion) {
+    case 1: {
+        mostrar_personas();
+        std::cout << "\nDigite el ID de la persona que desea ver sus ";
+        setColorConsole(9);
+        std::cout << "stats: ";
+        int id_seleccionada;
+        std::cin >> id_seleccionada;
+        bool id_valido = false;
+
+        for (int i = 0; i < id_counter; i++) {
+            if (personas[i].ID_unico == id_seleccionada) {
+                id_valido = true;
+                setColorConsole(9);
+                std::cout << "\nNombre: ";
+                setColorConsole(7);
+                std::cout << personas[i].nombre << "\n";
+                setColorConsole(9);
+                std::cout << "Edad: ";
+                setColorConsole(7);
+                std::cout << personas[i].edad << "\n";
+                setColorConsole(9);
+                std::cout << "Rol: ";
+                setColorConsole(7);
+                std::cout << personas[i].rol << "\n";
+                setColorConsole(9);
+                std::cout << "Vida: ";
+                setColorConsole(7);
+                std::cout << personas[i].vida << "\n";
+                setColorConsole(9);
+                std::cout << "Energia: ";
+                setColorConsole(7);
+                std::cout << personas[i].energia << "\n";
+                setColorConsole(9);
+                std::cout << "Fuerza: ";
+                setColorConsole(7);
+                std::cout << personas[i].fuerza << "\n";
+                setColorConsole(9);
+                std::cout << "Estado de salud (1-3): ";
+                setColorConsole(7);
+                std::cout << personas[i].estado << "\n\n";
+                    
+              
+            }
+        }
+
+        if (!id_valido) {
+            std::cout << "ID invalido. Volviendo al menu de personajes.\n";
+            system("pause");
+            menu_personajes();
+        }
+		system("pause");
+        break;
+    }
+    case 2:
+        menu_acciones();
+        break;
+    default:
+        std::cout << "Opción no válida. Inténtalo de nuevo.\n";
+        system("pause");
+        menu_personajes();
+        break;
+    }
+
+
+}
+
 void menu_acciones() {
 	system("cls");
     setColorConsole(2);
@@ -167,6 +251,10 @@ void menu_acciones() {
     setColorConsole(9);
     std::cout << "5. ";
     setColorConsole(7);
+    std::cout << "Ver las misiones actuales\n";
+    setColorConsole(9);
+    std::cout << "6. ";
+    setColorConsole(7);
     std::cout << "Volver atras\n";
 	int opcion;
 	std::cin >> opcion;
@@ -184,9 +272,12 @@ void menu_acciones() {
             system("pause");
             break;
         case 4:
-			//menu de mostrar personas y despues seleccionar una para ver sus stats
+            menu_personajes();
             break;
-		case 5:
+        case 5:
+			mostrar_misiones();
+            break;
+		case 6:
 			menu_recurrente();
 			break;
         default:
@@ -196,3 +287,4 @@ void menu_acciones() {
 			break;
     }
 }
+

@@ -56,7 +56,7 @@ void evento_decision() {
 	switch (evento) {
 	case 0:
 		system("cls");
-		std::cout << "\nUn hombre aparece en la puerta del refugio, exhausto y herido. Dice saber donde hay comida…\n" << "\nOpcion 1: Aceptarlo -> +1 persona, riesgo de traicion\n" << "Opcion 2: Rechazarlo -> nada pasa, pero pierdes oportunidad\n" << "Opcion 3: Ayudar sin dejar entrar -> pierdes medicina";
+		std::cout << "\nUn hombre aparece en la puerta del refugio, exhausto y herido. Dice saber donde hay comida…\n" << "\nOpcion 1: Aceptarlo -> +1 persona, riesgo de traicion\n" << "Opcion 2: Rechazarlo -> nada pasa, pero pierdes oportunidad\n" << "Opcion 3: Ayudar sin dejar entrar -> pierdes medicina\n";
 		std::cin >> opcion;
 		riesgo = rand() % 2;
 		switch (opcion) {
@@ -67,6 +67,7 @@ void evento_decision() {
 				SetConsoleTextAttribute(h, 5);
 				std::cout << personas[id_counter].nombre << "\n";
 				SetConsoleTextAttribute(h, 7);
+				total_personas += 1;
 			}
 			else {
 				std::cout << "El hombre te ha traicionado y robado recursos antes de irse.\n";
@@ -163,12 +164,12 @@ void evento_decision() {
 }
 
 void evento_aleatorio() {
-	int evento = rand() % 2;
+	int evento = rand() % 8;
 	switch (evento) {
 	case 0:
 		evento_enfermedad();
 		break;
-	case 1:
+	case 1 || 2 || 3 || 4 || 5 || 6 || 7:
 		evento_decision();
 		break;
 	}
