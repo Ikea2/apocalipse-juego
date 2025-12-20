@@ -2,6 +2,10 @@
 #include "../Eventos/Utils/Funciones.h"
 #include "Recursos.h"
 #include <fstream>
+#include <iostream>
+#include <string>
+#include <limits>
+
 
 
 
@@ -25,30 +29,18 @@ persona Lluanllo, Torrico;
 
 
 void personas_iniciales() { //personas iniciales fijas
-	Lluanllo.edad = 20;
-	Lluanllo.energia = 100;
-	Lluanllo.estado = 3;
-	Lluanllo.ID_unico = 0;
-	Lluanllo.nombre = "Juanjo";
-	Lluanllo.rol = "Lider";
-	Lluanllo.vida = 100;
-	Lluanllo.fuerza = 85;
-
-	Torrico.edad = 14;
-	Torrico.energia = 100;
-	Torrico.estado = 3;
-	Torrico.ID_unico = 1;
-	Torrico.nombre = "Torrico";
-	Torrico.rol = "Medico";
-	Torrico.vida = 100;
-	Torrico.fuerza = 50;
+	Lluanllo = { 0, "Juanjo", 20, "Lider", 100, 100, 85, 3 };
+	Torrico = { 1, "Torrico", 14, "Medico", 100, 100, 50, 3 };
 
 	personas[0] = Lluanllo;
-
 	personas[1] = Torrico;
+
+	id_counter = 2;
 }
 
-void encontrar_persona(persona newPerson) {  //evento aleatorio de encontarse una persona aleatoria
+void encontrar_persona() {  //evento aleatorio de encontarse una persona aleatoria
+	persona newPerson;
+	id_counter++;
 	newPerson.nombre = random_name();
 	newPerson.edad = rand() % (80 - 8 + 1) + 8;
 	newPerson.energia = rand() % (100 - 40 + 1) + 40;
@@ -57,7 +49,64 @@ void encontrar_persona(persona newPerson) {  //evento aleatorio de encontarse un
 	newPerson.ID_unico = id_counter;
 	newPerson.rol = random_rol();
 	newPerson.vida = rand() % (100 - 50 + 1) + 50;
-	id_counter++;
+	personas[id_counter] = newPerson;
+	total_personas++;
+}
+
+void mostrar_personas() {
+	bool hayVivos = false;
+	for (int i = 0; i < id_counter; i++) {
+		if (personas[i].estado == 0) continue; // saltar muertos
+		setColorConsole(9);
+		std::cout << "ID " << personas[i].ID_unico << " . ";
+		setColorConsole(7);
+		std::cout << personas[i].nombre << std::endl;
+		hayVivos = true;
+	}
+	if (!hayVivos) {
+		std::cout << "No hay personas vivas para mostrar.\n";
+	}
+}
+
+
+void curar_persona() { 
+	//curar persona seleccionada
+	system("cls");
+	if (id_counter == 0) {
+		std::cout << "No hay personas en el refugio.\n";
+		system("pause");
+		return;
+	}
+	mostrar_personas();
+	int id_seleccionada;
+	std::cout << "\nIngrese el ID de la persona que desea curar: ";
+	std::cin >> id_seleccionada;
+	if (std::cin.fail() || id_seleccionada < 0 || id_seleccionada >= id_counter) {
+		std::cin.clear(); // Clear the error flag
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Discard invalid input
+		std::cout << "ID invalido. Operacion cancelada.\n";
+		system("pause");
+		return;
+	}
+	if (personas[id_seleccionada].estado < 3) {
+		if (recursos.medicina >= 5) {
+			recursos.medicina -= 5;
+			personas[id_seleccionada].estado += 1;
+			std::cout << "La persona " << personas[id_seleccionada].nombre << " ha sido curada exitosamente.\n";
+			std::cout << "Medicina restante: ";
+			setColorConsole(9);
+			std::cout << recursos.medicina << "\n";
+			setColorConsole(7);
+		}
+		else {
+			std::cout << "No hay suficiente medicina para curar a " << personas[id_seleccionada].nombre << ".\n";
+		}
+	}
+	else {
+		std::cout << "La persona " << personas[id_seleccionada].nombre << " no necesita ser curada.\n";
+
+		system("pause");	
+	}
 }
 
 void guardar_personas() { //guardar personas en un archivo de texto

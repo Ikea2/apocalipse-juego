@@ -11,7 +11,8 @@ int riesgo_ataque = 1;
 void evento_enfermedad() {
 	int persona_aleatoria = rand() % id_counter;
 	while (personas[persona_aleatoria].estado == 0) {
-		persona_aleatoria = rand() % id_counter;
+		persona_aleatoria = rand() % id_counter ; 
+
 	}
 	personas[persona_aleatoria].estado -= 1;
 	if (personas[persona_aleatoria].estado == 2) {
@@ -61,12 +62,10 @@ void evento_decision() {
 		switch (opcion) {
 		case 1:
 			if (riesgo == 1) {
-				persona newPerson;
-				encontrar_persona(newPerson);
-				personas[id_counter - 1] = newPerson;
+				encontrar_persona();
 				std::cout << "Has aceptado al hombre en el refugio. Ahora tienes una nueva persona: ";
 				SetConsoleTextAttribute(h, 5);
-				std::cout << newPerson.nombre << "\n";
+				std::cout << personas[id_counter].nombre << "\n";
 				SetConsoleTextAttribute(h, 7);
 			}
 			else {

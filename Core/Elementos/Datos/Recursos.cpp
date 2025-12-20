@@ -4,6 +4,7 @@
 #include "Personas.h"
 #include <fstream>
 #include "../Eventos/Utils/Funciones.h"
+#include "../Eventos/Eventos.h"
 
 
    
@@ -81,6 +82,25 @@ void tiempo() {
         recursos.comida -= 1;
 		recursos.agua -= 1; 
     }
+    if (recursos.agua <= 0) {
+        system("cls");
+        setColorConsole(14);
+        std::cout << "se ha acabado el agua, esto podria causar enfermedades";
+        setColorConsole(7);
+        system("pause");
+        evento_enfermedad();
+    }
+    if (recursos.comida <= 0) {
+        system("cls");
+        setColorConsole(14);
+        std::cout << "se ha acabado la comida, esto podria causar enfermedades";
+        setColorConsole(7);
+        system("pause");
+        evento_enfermedad();
+    }
+    
+
+
 }
 
 void mostrar_recursos() {
@@ -106,7 +126,20 @@ void mostrar_recursos() {
     setColorConsole(2);
 	std::cout << "personas: ";
 	setColorConsole(7);
-    std::cout << total_personas << "\n\n";
+    std::cout << total_personas << "\n";
+	setColorConsole(2);
+	std::cout << "Dia actual: ";
+	setColorConsole(7);
+	std::cout << dia << "\n";
+	setColorConsole(2);
+    std::cout << "Uso diario de comida por persona: ";
+    setColorConsole(7);
+    std::cout << recursos.uso_comida << "\n";
+    setColorConsole(2);
+    std::cout << "Uso diario de agua por persona: ";
+    setColorConsole(7);
+	std::cout << recursos.uso_agua << "\n\n";
+
 }
 
 void guardar_recursos() {

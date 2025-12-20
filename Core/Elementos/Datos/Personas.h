@@ -23,6 +23,11 @@ extern persona personas[99];
 extern int total_personas;
 
 void personas_iniciales();
-void encontrar_persona(persona);
+void encontrar_persona();
+void curar_persona();
+void mostrar_personas();
+
+
+
 void guardar_personas();
 void cargar_personas();

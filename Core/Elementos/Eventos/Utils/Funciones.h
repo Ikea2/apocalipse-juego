@@ -4,3 +4,4 @@
 void menu(); 
 void setColorConsole(int color);
 void menu_recurrente();
+void menu_acciones();
