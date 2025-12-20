@@ -4,6 +4,17 @@
 #include "Recursos.h"
 
 
+/*
+struct mision {
+	int ID_unico;
+	std::string descripcion;
+	int dificultad;
+	int recompensa_experiencia;
+	int recompensa_recursos;
+	int estado; // 0 = pendiente, 1 = en progreso, 2 = completada, 3 = fallida
+};
+*/
+
 
 int mision_counter = 0;
 int misiones_cumplidas = 0;
@@ -12,9 +23,11 @@ int defensas_exitosas = 0;
 mision misiones[50];
 
 void misiones_iniciales() {
-	mision m1 = { 0, "Recolectar 100 unidades de comida", 2, 50, 0, 0 };
-	mision m2 = { 1, "Rescatar a 3 sobrevivientes", 3, 100, 0, 0 };
+	mision m1 = { 0, "Alamcenar 800 platos de comida", 2, 50, 0, 0 };
+	mision m2 = { 1, "llegar a una poblacion de 40 personas", 3, 100, 0, 0 };
 	mision m3 = { 2, "Defender el refugio de un ataque", 4, 150, 0, 0 };
+	mision m4 = { 3, "Almacenar 500 armas", 4, 50, 0, 0 };
+	mision m5 = { 4, "aguantar 100 anos", 3, 75, 0, 0 };
 	misiones[0] = m1;
 	misiones[1] = m2;
 	misiones[2] = m3;
@@ -26,7 +39,7 @@ void revCumplir_misiones() {
 		if (misiones[i].estado == 2) continue; // ya cumplida
 		switch (misiones[i].ID_unico) {
 		case 0: // recolectar comida
-			if (recursos.comida >= 600) {
+			if (recursos.comida >= 800) {
 				misiones[i].estado = 2; // cumplida
 				setColorConsole(10);
 				std::cout << "Mision cumplida: " << misiones[i].descripcion << "\n";
@@ -35,7 +48,7 @@ void revCumplir_misiones() {
 			}
 			break;
 		case 1: // rescatar sobrevivientes
-			if (total_personas >= 5) { // asumiendo que empezamos con 2
+			if (total_personas >= 40) { // asumiendo que empezamos con 2
 				misiones[i].estado = 2; // cumplida
 				setColorConsole(10);
 				std::cout << "Mision cumplida: " << misiones[i].descripcion << "\n";
@@ -52,8 +65,32 @@ void revCumplir_misiones() {
 				misiones_cumplidas++;
 			}
 			break;
+		case 3:
+			if (recursos.armas >= 500) {
+				misiones[i].estado = 2; // cumplida
+				setColorConsole(10);
+				std::cout << "Mision cumplida: " << misiones[i].descripcion << "\n";
+				setColorConsole(7);
+				misiones_cumplidas++;
+			}
+			break;
+		case 4:
+			if (dia >= 100) { // 100 anos
+				misiones[i].estado = 2; // cumplida
+				setColorConsole(10);
+				std::cout << "Mision cumplida: " << misiones[i].descripcion << "\n";
+				setColorConsole(7);
+				misiones_cumplidas++;
+			}
+			break;
 		}
 	}
+	if (misiones_cumplidas >= 5){
+		setColorConsole(10);
+		std::cout << "\n¡Felicidades! Has completado todas las misiones disponibles.\n"<<"\nHAS COMPLETADO EL JUEGO, GRACIAS POR JUGAR!\n\n";
+		setColorConsole(7);
+	   }
+	
 }
 
 void mostrar_misiones() {

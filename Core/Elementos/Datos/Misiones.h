@@ -14,6 +14,7 @@ void misiones_iniciales();
 
 extern int mision_counter;
 extern mision misiones[50];
+extern int defensas_exitosas;
 
 void guardar_misiones();
 void cargar_misiones();

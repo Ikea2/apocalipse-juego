@@ -9,7 +9,7 @@
 #include "../../Datos/Misiones.h"
 
 
-
+int salir = false;
 
 
 void setColorConsole(int color) {
@@ -17,7 +17,6 @@ void setColorConsole(int color) {
 }
 
 void menu() {
-    int salir = false;
     setColorConsole(2); 
     std::cout << "\nApocalipse\n\n";
 	setColorConsole(9);
@@ -31,7 +30,7 @@ void menu() {
     setColorConsole(9); 
     std::cout << "3. ";
     setColorConsole(7);
-    std::cout << "Salir\n";
+    std::cout << "Salir\n\n";
     int opcion;
     std::cin >> opcion;
     switch (opcion) {
@@ -105,7 +104,7 @@ void menu_recurrente() {
     setColorConsole(9); 
     std::cout << "5. ";
     setColorConsole(7);
-    std::cout << "Salir\n";
+    std::cout << "Salir\n\n";
     int opcion;
     std::cin >> opcion;
     switch (opcion) {
@@ -158,7 +157,7 @@ void menu_personajes() {
     setColorConsole(9);
     std::cout << "2. ";
     setColorConsole(7);
-    std::cout << "Volver atras\n";
+    std::cout << "Volver atras\n\n";
     int opcion;
     std::cin >> opcion;
     switch (opcion) {
@@ -171,7 +170,7 @@ void menu_personajes() {
         std::cin >> id_seleccionada;
         bool id_valido = false;
 
-        for (int i = 0; i < id_counter; i++) {
+        for (int i = 0; i <= id_counter; i++) {
             if (personas[i].ID_unico == id_seleccionada) {
                 id_valido = true;
                 setColorConsole(9);
@@ -202,7 +201,17 @@ void menu_personajes() {
                 std::cout << "Estado de salud (1-3): ";
                 setColorConsole(7);
                 std::cout << personas[i].estado << "\n\n";
-                    
+				if (personas[i].viaje == 0) {
+                    setColorConsole(9);
+                    std::cout << "Ubicacion: ";
+                    setColorConsole(7);
+                    std::cout << "En el refugio\n";
+                } else {
+                    setColorConsole(9);
+                    std::cout << "Ubicacion: ";
+                    setColorConsole(7);
+                    std::cout << "En una mision\n";
+                }
               
             }
         }
@@ -255,7 +264,14 @@ void menu_acciones() {
     setColorConsole(9);
     std::cout << "6. ";
     setColorConsole(7);
-    std::cout << "Volver atras\n";
+    std::cout << "Buscar comida\n";
+    std::cout << "7. ";
+    setColorConsole(7);
+    std::cout << "Buscar agua\n";
+	setColorConsole(9);
+    std::cout << "8. ";
+    setColorConsole(7);
+    std::cout << "Volver atras\n\n";
 	int opcion;
 	std::cin >> opcion;
     switch (opcion) {
@@ -264,7 +280,7 @@ void menu_acciones() {
             system("pause");
 			break;
         case 2:
-            //fabricar municion
+            fabricar_armas();
 			system("pause");
             break;
         case 3:
@@ -277,7 +293,13 @@ void menu_acciones() {
         case 5:
 			mostrar_misiones();
             break;
-		case 6:
+        case 6:
+            buscar_comida();
+            break;
+        case 7:
+			//buscar agua
+            break;
+		case 8:
 			menu_recurrente();
 			break;
         default:

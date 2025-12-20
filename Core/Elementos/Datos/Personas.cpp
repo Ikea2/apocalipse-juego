@@ -44,18 +44,23 @@ void encontrar_persona() {  //evento aleatorio de encontarse una persona aleator
 	newPerson.nombre = random_name();
 	newPerson.edad = rand() % (80 - 8 + 1) + 8;
 	newPerson.energia = rand() % (100 - 40 + 1) + 40;
-	newPerson.estado = rand() % (3 - 1 + 1) + 1;
+	newPerson.estado = rand() % (3 - 2 + 1) + 1;
 	newPerson.fuerza = rand() % (100 - 30 + 1) + 30;
 	newPerson.ID_unico = id_counter;
 	newPerson.rol = random_rol();
 	newPerson.vida = rand() % (100 - 50 + 1) + 50;
 	personas[id_counter] = newPerson;
 	total_personas++;
+	std::cout << "\n Has encontrado a una nueva persona: ";
+	setColorConsole(5);
+	std::cout << newPerson.nombre << "\n";
+	setColorConsole(7);
+	system("pause");
 }
 
 void mostrar_personas() {
 	bool hayVivos = false;
-	for (int i = 0; i < id_counter; i++) {
+	for (int i = 0; i <= id_counter; i++) {
 		if (personas[i].estado == 0) continue; // saltar muertos
 		setColorConsole(9);
 		std::cout << "ID " << personas[i].ID_unico << " . ";
@@ -72,11 +77,33 @@ void mostrar_personas() {
 void curar_persona() { 
 	//curar persona seleccionada
 	system("cls");
+	bool hayMedicos = false;
 	if (id_counter == 0) {
 		std::cout << "No hay personas en el refugio.\n";
 		system("pause");
 		return;
 	}
+	for (int i = 0; i < id_counter; i++) {
+		if (personas[i].rol == "Medico" && personas[i].estado != 0) {
+			hayMedicos = true;
+			break;
+		}
+	}
+	if (!hayMedicos) {
+		std::cout << "No hay medicos en el refugio para curar personas.\n";
+		system("pause");
+		return;
+	}
+	
+	std::string nombre_medico = personas[rand()% id_counter].nombre;
+	while (personas[rand() % id_counter].rol != "Medico" && personas[rand() % id_counter].estado != 0) {
+		nombre_medico = personas[rand() % id_counter].nombre;
+	}
+
+	setColorConsole(2);
+	std::cout << "El medico " << nombre_medico << " esta listo para curar a una persona.\n";
+	setColorConsole(7);
+
 	mostrar_personas();
 	int id_seleccionada;
 	std::cout << "\nIngrese el ID de la persona que desea curar: ";
@@ -124,6 +151,7 @@ void guardar_personas() { //guardar personas en un archivo de texto
 		file << personas[i].energia << std::endl;
 		file << personas[i].fuerza << std::endl;
 		file << personas[i].estado << std::endl;
+		file << total_personas << std::endl;
 	}
 
 	file.close();
@@ -154,6 +182,8 @@ void cargar_personas() {
 		file >> personas[i].fuerza;
 		file.ignore();
 		file >> personas[i].estado;
+		file.ignore();
+		file >> total_personas;
 	}
 
 	file.close();

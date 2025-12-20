@@ -20,9 +20,12 @@ void guardar_recursos();
 void cargar_recursos();
 void guardar_estado();
 void cargar_estado();
+void fabricar_armas();
+void buscar_comida();
 
 void guardarPartida();	
 void cargarPartida();
 
 
 extern recurso recursos;
+extern int dia;

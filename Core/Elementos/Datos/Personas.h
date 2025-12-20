@@ -16,6 +16,7 @@ struct persona {
 	int energia;
 	int fuerza;
 	int estado;
+	int viaje = 0; // 0 = en el refugio, 1 = en mision
 };
 
 extern int id_counter;
